@@ -84,8 +84,8 @@ all = [
 langtrain-observe = "langtrain.observe.cli:main"
 
 [project.urls]
-Homepage = "https://langtrain.xyz"
-Documentation = "https://langtrain.xyz/docs"
+Homepage = "https://langtrain.dev"
+Documentation = "https://langtrain.dev/docs"
 Repository = "https://github.com/langtrain-ai/langtrain_py"
 Issues = "https://github.com/langtrain-ai/langtrain_py/issues"
 PyPI = "https://pypi.org/project/langtrain-ai"

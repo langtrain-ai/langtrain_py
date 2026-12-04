@@ -28,7 +28,7 @@ from typing import Any, Dict, Generator, List, Optional
 import requests
 
 
-BASE_URL = os.environ.get("LANGTRAIN_API_URL", "https://api.langtrain.xyz")
+BASE_URL = os.environ.get("LANGTRAIN_API_URL", "https://api.langtrain.dev")
 _DEFAULT_TIMEOUT = 30
 
 
@@ -164,7 +164,7 @@ class GPUInfo:
 
 class LangtrainClient:
     """
-    Client for the Langtrain cloud API (https://api.langtrain.xyz/api/v1).
+    Client for the Langtrain cloud API (https://api.langtrain.dev/api/v1).
 
     from langtrain import LangtrainClient
 
@@ -184,7 +184,7 @@ class LangtrainClient:
         if not self.api_key:
             raise LangtrainError(
                 "No API key found. Pass api_key= or set LANGTRAIN_API_KEY.\n"
-                "Create one in the dashboard under API keys: https://app.langtrain.xyz/api"
+                "Create one in the dashboard under API keys: https://app.langtrain.dev/api"
             )
         self.base_url = (base_url or BASE_URL).rstrip("/")
         self._s: Optional[requests.Session] = None

@@ -133,7 +133,7 @@ class DatasetIntelligence:
     @classmethod
     def _analyze_cloud(cls, data: bytes, filename: str, api_key: str) -> IntelligenceReport:
         import requests
-        base = os.environ.get("LANGTRAIN_API_URL", "https://api.langtrain.xyz")
+        base = os.environ.get("LANGTRAIN_API_URL", "https://api.langtrain.dev")
         resp = requests.post(
             f"{base}/api/v1/datasets/intelligence",
             headers={"X-API-Key": api_key},

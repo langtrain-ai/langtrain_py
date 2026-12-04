@@ -43,7 +43,7 @@ console = Console(highlight=False)
 @dataclass
 class Session:
     api_key:            str       = ""
-    base_url:           str       = "https://api.langtrain.xyz"
+    base_url:           str       = "https://api.langtrain.dev"
     active_job_id:      str       = ""
     active_job_model:   str       = ""
     active_dataset_id:  str       = ""
@@ -1031,7 +1031,7 @@ def start(api_key: str = "", base_url: str = "", version: str = ""):
         sys.exit(0)
 
     _session.api_key  = resolved_key
-    _session.base_url = base_url or os.environ.get("LANGTRAIN_BASE_URL", "https://api.langtrain.xyz")
+    _session.base_url = base_url or os.environ.get("LANGTRAIN_BASE_URL", "https://api.langtrain.dev")
 
     _setup_readline()
     _banner(version)

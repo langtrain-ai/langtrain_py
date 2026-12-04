@@ -79,7 +79,7 @@ def test_every_requested_capability_is_registered_once():
 def test_free_plan_blocks_pro_and_explains_the_upgrade():
     ent = Entitlements(plan="free")
     assert ent.allows("llm_observability") and not ent.allows("root_cause_analysis")
-    with pytest.raises(ProFeatureError, match="Langtrain Pro feature .*langtrain.xyz/pricing"):
+    with pytest.raises(ProFeatureError, match="Langtrain Pro feature .*langtrain.dev/pricing"):
         ent.require("root_cause_analysis")
     with pytest.raises(ProFeatureError, match="Enterprise"):
         Entitlements(plan="pro").require("sla_monitoring")
