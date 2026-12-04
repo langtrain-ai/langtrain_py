@@ -7,7 +7,7 @@
 <p>
   <a href="https://pypi.org/project/langtrain-ai/"><img src="https://img.shields.io/pypi/v/langtrain-ai.svg?style=for-the-badge&logo=pypi&logoColor=white" alt="PyPI" /></a>
   <a href="https://github.com/langtrain-ai/langtrain_py/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License" /></a>
-  <a href="https://langtrain.xyz/docs"><img src="https://img.shields.io/badge/docs-langtrain.xyz-green?style=for-the-badge" alt="Docs" /></a>
+  <a href="https://langtrain.dev/docs"><img src="https://img.shields.io/badge/docs-langtrain.dev-green?style=for-the-badge" alt="Docs" /></a>
 </p>
 
 </div>
@@ -152,4 +152,4 @@ All 40 capabilities, their plans and status: [docs/OBSERVABILITY.md](docs/OBSERV
 
 ---
 
-Made by [Langtrain AI](https://langtrain.xyz) · [Docs](https://langtrain.xyz/docs) · [Discord](https://discord.gg/langtrain)
+Made by [Langtrain AI](https://langtrain.dev) · [Docs](https://langtrain.dev/docs) · [Discord](https://discord.gg/langtrain)

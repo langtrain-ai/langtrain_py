@@ -17,7 +17,7 @@ from typing import Any, Dict, Optional
 
 from . import capabilities
 
-PRICING_URL = "https://langtrain.xyz/pricing"
+PRICING_URL = "https://langtrain.dev/pricing"
 _CACHE_TTL = 3600
 _override: Optional["Entitlements"] = None
 
