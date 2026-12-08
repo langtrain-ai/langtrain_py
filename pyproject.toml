@@ -86,8 +86,8 @@ langtrain-observe = "langtrain.observe.cli:main"
 [project.urls]
 Homepage = "https://www.langtrain.dev"
 Documentation = "https://www.langtrain.dev/docs/sdk/python"
-Repository = "https://github.com/langtrain-ai/langtrain_py"
-Issues = "https://github.com/langtrain-ai/langtrain_py/issues"
+Repository = "https://github.com/langtrain-dev/langtrain_py"
+Issues = "https://github.com/langtrain-dev/langtrain_py/issues"
 PyPI = "https://pypi.org/project/langtrain-ai"
 
 [tool.setuptools.packages.find]
