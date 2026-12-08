@@ -152,4 +152,4 @@ All 40 capabilities, their plans and status: [docs/OBSERVABILITY.md](docs/OBSERV
 
 ---
 
-Made by [Langtrain AI](https://langtrain.dev) · [Docs](https://langtrain.dev/docs) · [Discord](https://discord.gg/langtrain)
+Made by [Langtrain AI](https://langtrain.dev) · [Docs](https://langtrain.dev/docs) · [X](https://x.com/LangtrainAI) · [LinkedIn](https://www.linkedin.com/company/langtrain)
