@@ -277,7 +277,7 @@ def cmd_train(**kw):
     if intel:
         console.print()
         console.print(f"  [bold]Dataset Intelligence[/]")
-        console.print(f"  [dim]Task:[/]    [cyan]{intel.get('task_type','?')}[/]  [dim]({int(intel.get('task_confidence',0)*100)}%)[/]")
+        console.print(f"  [dim]Task:[/]    [#86bdf0]{intel.get('task_type','?')}[/]  [dim]({int(intel.get('task_confidence',0)*100)}%)[/]")
         console.print(f"  [dim]Domain:[/]  {intel.get('domain','general')}")
         console.print(f"  [dim]Samples:[/] [yellow]{intel.get('sample_count','?')}[/]")
         console.print(f"  [dim]Model:[/]   [green]{rec_model}[/]")
@@ -289,7 +289,7 @@ def cmd_train(**kw):
     method  = rec_method
 
     console.print(f"  [bold]Training Plan[/]")
-    console.print(f"  [dim]Model:[/]   [cyan]{model}[/]")
+    console.print(f"  [dim]Model:[/]   [#86bdf0]{model}[/]")
     console.print(f"  [dim]Method:[/]  [yellow]{method}[/]{'  [dim](vision)[/]' if vision else ''}")
     console.print(f"  [dim]Dataset:[/] {dname}  [dim]({did[-8:]})[/]")
     console.print(f"  [dim]Rank:[/] {rank}  [dim]Epochs:[/] {epochs}")
@@ -344,9 +344,9 @@ def cmd_status(**kw):
             err(str(e)); return
 
     status = job.get("status", "unknown")
-    color  = "green" if status == "completed" else "red" if status == "failed" else "cyan"
+    color  = "green" if status == "completed" else "red" if status == "failed" else "#86bdf0"
     console.print()
-    console.print(f"  [bold]Job:[/]     [cyan]{jid}[/]")
+    console.print(f"  [bold]Job:[/]     [#86bdf0]{jid}[/]")
     console.print(f"  [bold]Status:[/]  [{color}]{status}[/]")
     if job.get("metrics"):
         m = job["metrics"]
@@ -383,14 +383,14 @@ def cmd_jobs(**kw):
 
     if not jobs: info("No jobs found."); return
     limit = int(kw.get("limit", 10) or 10)
-    table = Table(show_header=True, header_style="bold magenta", box=None, padding=(0, 2))
-    table.add_column("Job ID", style="cyan", no_wrap=True, width=24)
+    table = Table(show_header=True, header_style="bold #ff8a3d", box=None, padding=(0, 2))
+    table.add_column("Job ID", style="#86bdf0", no_wrap=True, width=24)
     table.add_column("Status", width=12)
     table.add_column("Model", style="dim", width=32)
     table.add_column("Created", style="dim", width=12)
     for j in jobs[:limit]:
         st    = j.get("status", "?")
-        color = "green" if st == "completed" else "red" if st == "failed" else "cyan"
+        color = "green" if st == "completed" else "red" if st == "failed" else "#86bdf0"
         created = j.get("created_at", "")[:10] if j.get("created_at") else ""
         table.add_row(j.get("id","?")[-20:], f"[{color}]{st}[/]",
                       j.get("base_model","?")[:30], created)
@@ -419,7 +419,7 @@ def cmd_chat(**kw):
             return
         console.print("\n  [bold]Your models:[/]")
         for i, m in enumerate(mlist[:10]):
-            console.print(f"  [cyan]{i+1}[/]  {m.get('id','?')[:40]}")
+            console.print(f"  [#86bdf0]{i+1}[/]  {m.get('id','?')[:40]}")
         console.print()
         try:
             pick = input("  Select model number (or paste ID): ").strip()
@@ -432,7 +432,7 @@ def cmd_chat(**kw):
 
     _session.active_model = model
     console.print()
-    console.print(f"  [bold magenta]Chat[/]  [dim]·[/]  [cyan]{model}[/]")
+    console.print(f"  [bold #ff8a3d]Chat[/]  [dim]·[/]  [#86bdf0]{model}[/]")
     console.print(f"  [dim]'exit' to return · 'clear' to reset history · Ctrl+C to interrupt[/]")
     console.print()
 
@@ -512,14 +512,14 @@ def cmd_models(**kw):
             s.stop(); err(str(e)); return
 
     if not mlist: info("No models yet. Use /train to create one."); return
-    table = Table(show_header=True, header_style="bold magenta", box=None, padding=(0, 2))
-    table.add_column("ID", style="cyan", width=36)
+    table = Table(show_header=True, header_style="bold #ff8a3d", box=None, padding=(0, 2))
+    table.add_column("ID", style="#86bdf0", width=36)
     table.add_column("Base Model", style="dim", width=32)
     table.add_column("Status", width=12)
     table.add_column("Created", style="dim", width=12)
     for m in mlist:
         st = m.get("status","?")
-        color = "green" if st == "ready" else "cyan"
+        color = "green" if st == "ready" else "#86bdf0"
         created = m.get("created_at","")[:10] if m.get("created_at") else ""
         table.add_row(m.get("id","?")[:34], m.get("base_model","?")[:30],
                       f"[{color}]{st}[/]", created)
@@ -576,9 +576,9 @@ def cmd_analyze(**kw):
             err(f"Analysis failed: {e}"); return
 
     console.print()
-    console.print(f"  [bold magenta]Dataset Intelligence[/]  [dim]·[/]  {dname}")
+    console.print(f"  [bold #ff8a3d]Dataset Intelligence[/]  [dim]·[/]  {dname}")
     console.print(f"  [dim]{'─'*50}[/]")
-    console.print(f"  [bold]Task:[/]        [cyan]{intel.get('task_type','?')}[/]  [dim]({int(intel.get('task_confidence',0)*100)}% confidence)[/]")
+    console.print(f"  [bold]Task:[/]        [#86bdf0]{intel.get('task_type','?')}[/]  [dim]({int(intel.get('task_confidence',0)*100)}% confidence)[/]")
     console.print(f"  [bold]Domain:[/]      {intel.get('domain','general')}")
     console.print(f"  [bold]Samples:[/]     [yellow]{intel.get('sample_count','?')}[/]")
     console.print(f"  [bold]Avg tokens:[/]  {intel.get('avg_tokens','?')}")
@@ -610,7 +610,7 @@ def cmd_align(**kw):
         for i, m in enumerate(methods):
             descs = {"dpo":"Direct Preference Optimization","grpo":"Group Relative PO (DeepSeek-R1 style)",
                      "ppo":"Proximal Policy Optimization","orpo":"Odds Ratio PO","kto":"Kahneman-Tversky Optimization"}
-            console.print(f"  [cyan]{i+1}[/]  {m.upper():8s}  [dim]{descs.get(m,'')}[/]")
+            console.print(f"  [#86bdf0]{i+1}[/]  {m.upper():8s}  [dim]{descs.get(m,'')}[/]")
         console.print()
         try:
             pick = input("  Method (number or name): ").strip()
@@ -633,8 +633,8 @@ def cmd_gpu(**kw):
             s.stop(); err(str(e)); return
 
     if not gpus: info("No GPUs available right now."); return
-    table = Table(show_header=True, header_style="bold magenta", box=None, padding=(0, 2))
-    table.add_column("GPU", style="cyan", width=26)
+    table = Table(show_header=True, header_style="bold #ff8a3d", box=None, padding=(0, 2))
+    table.add_column("GPU", style="#86bdf0", width=26)
     table.add_column("VRAM", width=8)
     table.add_column("Count", width=6)
     table.add_column("$/hr", style="yellow", width=8)
@@ -664,7 +664,7 @@ def cmd_config(**kw):
         console.print(f"  [dim]model:[/]     {_session.active_model or '[dim][none][/]'}")
         console.print(f"  [dim]dataset:[/]   {_session.active_dataset_name or '[dim][none][/]'}")
         if _session.active_job_id:
-            console.print(f"  [dim]job:[/]       [cyan]{_session.active_job_id}[/]")
+            console.print(f"  [dim]job:[/]       [#86bdf0]{_session.active_job_id}[/]")
         console.print()
     elif len(args) >= 2:
         key, val = args[0], args[1]
@@ -692,7 +692,7 @@ def cmd_help(**kw):
         entry = COMMANDS.get(topic)
         if not entry: err(f"Unknown command: {topic}"); return
         console.print()
-        console.print(f"  [bold cyan]/{topic}[/]")
+        console.print(f"  [bold #86bdf0]/{topic}[/]")
         console.print(f"  [dim]{entry['desc']}[/]")
         console.print(f"  [bold]Usage:[/] {entry['usage']}")
         if entry.get("examples"):
@@ -712,7 +712,7 @@ def cmd_help(**kw):
         if entry["fn"] in seen: continue
         seen.add(entry["fn"])
         aliases = f" [dim]({', '.join(entry['aliases'])})[/]" if entry["aliases"] else ""
-        console.print(f"  [cyan]{'/' + name:12s}[/]{aliases:18s}  [dim]{entry['desc']}[/]")
+        console.print(f"  [#86bdf0]{'/' + name:12s}[/]{aliases:18s}  [dim]{entry['desc']}[/]")
 
     console.print()
     console.print("  [bold]Natural language[/]  [dim]— describe what you want:[/]")
@@ -749,7 +749,7 @@ def _spark(losses: list) -> str:
 def _stream_job(jid: str):
     losses: list = []
     console.print()
-    console.print(f"  [bold cyan]Live Training[/]  [dim]·[/]  {jid}")
+    console.print(f"  [bold #86bdf0]Live Training[/]  [dim]·[/]  {jid}")
     console.print(f"  [dim]Ctrl+C to detach (job continues in cloud)[/]\n")
 
     import time, requests as _req
@@ -781,16 +781,16 @@ def _stream_job(jid: str):
 
             if loss: losses.append(float(loss))
 
-            parts = [f"[cyan]Step {step}/{total}[/]"]
+            parts = [f"[#86bdf0]Step {step}/{total}[/]"]
             if loss:  parts.append(f"[yellow]loss={float(loss):.4f}[/]")
             if lr:    parts.append(f"[dim]lr={float(lr):.1e}[/]")
             if epoch: parts.append(f"[green]epoch={epoch}/{tot_e}[/]")
-            if gpu:   parts.append(f"[magenta]GPU:{gpu}%[/]")
+            if gpu:   parts.append(f"[#ff8a3d]GPU:{gpu}%[/]")
             if eta:
                 m_, s_ = divmod(int(eta), 60)
                 parts.append(f"[dim]ETA:{m_}m{s_}s[/]")
 
-            spark = f"  [dim]Loss trend:[/] [cyan]{_spark(losses)}[/]" if losses else ""
+            spark = f"  [dim]Loss trend:[/] [#86bdf0]{_spark(losses)}[/]" if losses else ""
             sys.stdout.write("\x1b[2A\x1b[0J")
             console.print("  " + "  ".join(parts))
             console.print(spark or "")
@@ -1025,8 +1025,8 @@ def start(api_key: str = "", base_url: str = "", version: str = ""):
         console.print("[yellow]⚠  Not authenticated.[/]")
         console.print()
         console.print("  To authenticate, run one of:")
-        console.print("  [cyan]  npx langtrain login[/]         [dim](browser — recommended)[/]")
-        console.print("  [cyan]  export LANGTRAIN_API_KEY=…[/]  [dim](environment variable)[/]")
+        console.print("  [#86bdf0]  npx langtrain login[/]         [dim](browser — recommended)[/]")
+        console.print("  [#86bdf0]  export LANGTRAIN_API_KEY=…[/]  [dim](environment variable)[/]")
         console.print()
         sys.exit(0)
 

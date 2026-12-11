@@ -108,7 +108,7 @@ def _show_banner() -> None:
         console = Console(stderr=True)
         banner = Text()
         banner.append("⚡ Langtrain ", style="bold white")
-        banner.append(f"v{__version__}", style="bold #c8f135")
+        banner.append(f"v{__version__}", style="bold #ff8a3d")
         banner.append(" — AdaptiveRank · DatasetIntelligence · TurboQuant", style="dim white")
         console.print(banner)
     except ImportError:
