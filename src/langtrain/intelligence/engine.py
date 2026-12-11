@@ -45,7 +45,7 @@ class IntelligenceReport:
         console = Console()
         console.print()
 
-        t = Table(title="Dataset Intelligence Report", show_header=True, header_style="bold #c8f135")
+        t = Table(title="Dataset Intelligence Report", show_header=True, header_style="bold #ff8a3d")
         t.add_column("Field", style="bold white", width=26)
         t.add_column("Value", style="white")
 
